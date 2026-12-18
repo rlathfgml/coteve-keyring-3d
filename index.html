@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coteve Keyring 3D Material</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <!-- 로고 외곽 오프셋(글자 붙이기)·도형 자르기 -->
+  <script src="https://cdn.jsdelivr.net/npm/clipper-lib@6.4.2/clipper.js"></script>
+</head>
+<body>
+  <main>
+    <div class="stage-wrap">
+      <canvas id="stage" width="1080" height="1350"></canvas>
+    </div>
+
+    <aside>
+      <header>
+        <h1>Coteve Keyring 3D Material</h1>
+        <p>재질 레퍼런스 반영판 (keyring_material_ref 01·02) — 4:5 · 8초 루프</p>
+      </header>
+
+      <section>
+        <div class="row">
+          <button id="play" class="primary">일시정지</button>
+          <span id="time" class="mono"></span>
+        </div>
+        <input id="scrub" type="range" min="0" max="1" step="0.0005" value="0">
+        <p class="hint">스페이스 재생/정지 · ← → 한 프레임씩</p>
+      </section>
+
+      <section>
+        <h2>보기</h2>
+        <label>카메라
+          <select id="cam">
+            <option value="film" selected>영상 카메라</option>
+            <option value="free">자유 시점 (드래그 회전)</option>
+          </select>
+        </label>
+        <label>흔들림 모션 <input id="motion" type="checkbox" checked></label>
+        <button id="png" class="wide ghost">지금 화면 PNG로 저장</button>
+      </section>
+
+      <section>
+        <h2>MP4로 저장</h2>
+        <label>프레임
+          <select id="fps">
+            <option value="30">30fps</option>
+            <option value="60" selected>60fps</option>
+          </select>
+        </label>
+        <p id="exportInfo" class="muted"></p>
+        <button id="exportBtn" class="primary wide">MP4로 저장하기</button>
+        <div id="progress" hidden><div class="bar"><i></i></div><span></span></div>
+      </section>
+
+      <section>
+        <h2>구성</h2>
+        <p id="info" class="muted"></p>
+        <ul class="parts">
+          <li><b style="background:#AB7EFF"></b>튜브 #AB7EFF · PE 세미 글로시(볼록한 앞면에 넓고 흐린 반사, 유광 캡) · 흰색 로고 에폭시 돔 + 문구</li>
+          <li><b class="clear"></b>치아 케이스 · 연보라 우윳빛 프로스트(치실 은은히 비침) + 치실</li>
+          <li><b class="chrome"></b>로고 참 · 고운 샌드블라스트 실버 앞면 + 연보라를 비추는 옆벽 · 연마 베벨 (® 제외, 세로)</li>
+          <li><b style="background:linear-gradient(#AB7EFF,#24D0F2,#17E528,#FF80A0)"></b>비즈 참 · 살짝 우윳빛 라벤더 글자 비즈 + 색 비즈 · 낚싯줄(투명 알 속 렌즈 굴절) (비즈마다 관절)</li>
+          <li><b class="chrome"></b>메인 링 · 랍스터 고리(모든 오너먼트) · 스위블 · 연결 링 — 연마 크롬(연보라빛 회색~흰 반사 띠)</li>
+          <li><b style="background:linear-gradient(#EAE0FE,#EEE5FF,#fff)"></b>배경 #EAE0FE → #EEE5FF → #FFFFFF</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
